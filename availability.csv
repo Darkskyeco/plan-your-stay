@@ -39,3 +39,23 @@ date,lodge,status
 2027-07-16..2027-07-18,banksia,unavailable
 2027-07-31..2027-08-01,banksia,unavailable
 2027-09-30..2027-10-02,banksia,unavailable
+# Mark and Wendy's own block-outs (calendar events titled "Block", no G or B). Apply to both lodges.
+# Nights slept: from the start date through the morning of the end date (end morning is not a night).
+2027-03-14..2027-03-23,grevillea,unavailable
+2027-03-14..2027-03-23,banksia,unavailable
+2027-05-16..2027-05-22,grevillea,unavailable
+2027-05-16..2027-05-22,banksia,unavailable
+2027-06-15..2027-06-21,grevillea,unavailable
+2027-06-15..2027-06-21,banksia,unavailable
+2027-07-20..2027-07-22,grevillea,unavailable
+2027-07-20..2027-07-22,banksia,unavailable
+2027-08-13..2027-08-19,grevillea,unavailable
+2027-08-13..2027-08-19,banksia,unavailable
+2027-09-12..2027-09-18,grevillea,unavailable
+2027-09-12..2027-09-18,banksia,unavailable
+2027-10-12..2027-10-18,grevillea,unavailable
+2027-10-12..2027-10-18,banksia,unavailable
+2027-11-10..2027-11-16,grevillea,unavailable
+2027-11-10..2027-11-16,banksia,unavailable
+2027-12-10..2027-12-16,grevillea,unavailable
+2027-12-10..2027-12-16,banksia,unavailable
