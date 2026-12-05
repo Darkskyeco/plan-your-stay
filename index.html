@@ -122,7 +122,7 @@ footer a{color:var(--mute)}
     <h3 style="margin:18px 0 0;font-size:1.2rem">Add experiences (optional)</h3>
     <p class="small" style="margin:2px 0 0">Choose how many people. We will agree the nights with you when we confirm.</p>
     <div class="addon">
-      <h3>Dark Sky Hill Skywatching</h3>
+      <h3>Skywatching at Dark Sky Hill</h3>
       <div class="small" id="skyPrice"></div>
       <div class="step" style="margin-top:8px"><button type="button" id="skyMinus" aria-label="Fewer people for skywatching">&minus;</button><output id="skyN">0</output><button type="button" id="skyPlus" aria-label="More people for skywatching">+</button><span class="small" id="skyLine"></span></div>
     </div>
@@ -199,10 +199,9 @@ var CONFIG = {
                {upTo: 6, nights2: 875, nights3plus: 775} ] }
   },
   addons: {
-    sky:  { name: "Skywatching",       adultPrice: 125, lodgeGuestDiscountPct: 50 },  // per person, 50% off for lodge guests
-    cave: { name: "Heritage Cave Tour", adultPrice: 75,  lodgeGuestDiscountPct: 0 }    // per person, no discount assumed
-  },
-  childrenNote: "Prices shown treat every guest as an adult. Children's prices are confirmed by Mark & Wendy."
+    sky:  { name: "Skywatching",       price: 125, lodgeGuestDiscountPct: 50 },  // per person (children pay the same); 50% off for lodge guests, skywatching only
+    cave: { name: "Heritage Cave Tour", price: 75,  lodgeGuestDiscountPct: 0 }    // per person (children pay the same); lodge guests pay full price
+  }
 };
 /* ==================================================================================== */
 
@@ -270,7 +269,7 @@ function loadAvailability(){
     return r||L.rates[L.rates.length-1];
   }
   function perNight(){var r=lodgeRate();return nights()>=3?r.nights3plus:r.nights2}
-  function addonPrice(k){var a=CONFIG.addons[k];return a.adultPrice*(1-a.lodgeGuestDiscountPct/100)}
+  function addonPrice(k){var a=CONFIG.addons[k];return a.price*(1-a.lodgeGuestDiscountPct/100)}
   function quote(){
     var n=nights(), lodgeCost=perNight()*n, skyCost=addonPrice("sky")*S.sky, caveCost=addonPrice("cave")*S.cave;
     return {nights:n,perNight:perNight(),lodge:lodgeCost,sky:skyCost,cave:caveCost,total:lodgeCost+skyCost+caveCost};
@@ -417,8 +416,8 @@ function loadAvailability(){
       '<div class="row"><div>'+esc(L.name)+'<span class="sub">'+pretty(S.arr)+' to '+pretty(S.dep)+'</span></div></div>'+
       '<div class="row"><div>'+q.nights+' night'+(q.nights==1?"":"s")+' at '+money(q.perNight)+' a night<span class="sub">'+S.guests+' guest'+(S.guests==1?"":"s")+(q.nights>=3?", 3 or more nights rate":", 2 night rate")+'</span></div><div class="amt">'+money(q.lodge)+'</div></div>';
     var sk=CONFIG.addons.sky, ca=CONFIG.addons.cave;
-    $("skyPrice").innerHTML=(sk.lodgeGuestDiscountPct?'<s>'+money(sk.adultPrice)+'</s> <strong>'+money(addonPrice("sky"))+'</strong> per person, '+sk.lodgeGuestDiscountPct+'% off for our lodge guests':money(sk.adultPrice)+' per person');
-    $("cavePrice").innerHTML=(ca.lodgeGuestDiscountPct?'<s>'+money(ca.adultPrice)+'</s> <strong>'+money(addonPrice("cave"))+'</strong> per person':'<strong>'+money(ca.adultPrice)+'</strong> per person');
+    $("skyPrice").innerHTML=(sk.lodgeGuestDiscountPct?'<s>'+money(sk.price)+'</s> <strong>'+money(addonPrice("sky"))+'</strong> per person, '+sk.lodgeGuestDiscountPct+'% off for our lodge guests':money(sk.price)+' per person');
+    $("cavePrice").innerHTML=(ca.lodgeGuestDiscountPct?'<s>'+money(ca.price)+'</s> <strong>'+money(addonPrice("cave"))+'</strong> per person':'<strong>'+money(ca.price)+'</strong> per person');
     $("skyN").textContent=S.sky; $("caveN").textContent=S.cave;
     $("skyLine").textContent=S.sky?(S.sky+" x "+money(addonPrice("sky"))+" = "+money(q.sky)):"";
     $("caveLine").textContent=S.cave?(S.cave+" x "+money(addonPrice("cave"))+" = "+money(q.cave)):"";
@@ -427,7 +426,7 @@ function loadAvailability(){
     if(S.cave) rows+='<div class="row"><div>Heritage Cave Tour, '+S.cave+' '+(S.cave==1?"person":"people")+'<span class="sub">'+money(addonPrice("cave"))+' each</span></div><div class="amt">'+money(q.cave)+'</div></div>';
     $("addonRows").innerHTML=rows;
     $("total").textContent=money(q.total);
-    $("estNote").textContent="This quote is an estimate. Mark & Wendy confirm the final invoice. "+CONFIG.childrenNote;
+    $("estNote").textContent="This quote is an estimate. Mark & Wendy confirm the final invoice. All prices are per person, children included.";
     $("formSummary").innerHTML="<strong>"+esc(L.name)+"</strong>, "+short(S.arr)+" to "+short(S.dep)+", "+q.nights+" nights, "+S.guests+" guest"+(S.guests==1?"":"s")+
       (S.sky?"<br>Skywatching: "+S.sky:"")+(S.cave?"<br>Heritage Cave Tour: "+S.cave:"")+"<br>Estimated total: <strong>"+money(q.total)+"</strong>";
   }
